@@ -32,7 +32,13 @@ class _LandingPageState extends State<LandingPage> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
-      children: [_buildLogo(), _buildAppName(), _buildWelcomeMessage()],
+      children: [
+        _buildLogo(),
+        const SizedBox(height: 20),
+        _buildAppName(),
+        const SizedBox(height: 20),
+        _buildWelcomeMessage(),
+      ],
     );
   }
 
@@ -41,16 +47,32 @@ class _LandingPageState extends State<LandingPage> {
   }
 
   Widget _buildAppName() {
-    return Text('Shoppe');
+    return Text(
+      'Shoppe',
+      style: Theme.of(
+        context,
+      ).textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
+    );
   }
 
   Widget _buildWelcomeMessage() {
-    return Text('Beautifully Crafted for Your Shopping Needs');
+    return Text(
+      'Beautifully Crafted for Your Online Store',
+      textAlign: TextAlign.center,
+      style: Theme.of(
+        context,
+      ).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w300),
+    );
   }
 
   Widget _buildSignupButton() {
     return ElevatedButton(
       onPressed: _onSignupPressed,
+      style: ElevatedButton.styleFrom(
+        textStyle: Theme.of(
+          context,
+        ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w300),
+      ),
       child: Text("Let's get started"),
     );
   }
@@ -58,6 +80,11 @@ class _LandingPageState extends State<LandingPage> {
   Widget _buildLoginButton() {
     return TextButton(
       onPressed: _onLoginPressed,
+      style: TextButton.styleFrom(
+        textStyle: Theme.of(
+          context,
+        ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w300),
+      ),
       child: Text("Already have an account? Login"),
     );
   }
