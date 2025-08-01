@@ -35,18 +35,30 @@ class _LandingPageState extends State<LandingPage> {
       children: [
         _buildLogo(),
         const SizedBox(height: 20),
-        _buildAppName(),
+        _buildBrandName(),
         const SizedBox(height: 20),
-        _buildWelcomeMessage(),
+        _buildBrandMessage(),
       ],
     );
   }
 
   Widget _buildLogo() {
-    return CircleAvatar(child: Icon(Icons.shopping_bag));
+    final radius = MediaQuery.of(context).size.width * 0.4;
+
+    return Card(
+      shape: CircleBorder(),
+      elevation: 4,
+      color: Theme.of(context).colorScheme.surface,
+      child: Container(
+        width: radius,
+        height: radius,
+        padding: EdgeInsets.all(kPaddingXLarge),
+        child: Image.asset('assets/images/logo.png', fit: BoxFit.contain),
+      ),
+    );
   }
 
-  Widget _buildAppName() {
+  Widget _buildBrandName() {
     return Text(
       'Shoppe',
       style: Theme.of(
@@ -55,7 +67,7 @@ class _LandingPageState extends State<LandingPage> {
     );
   }
 
-  Widget _buildWelcomeMessage() {
+  Widget _buildBrandMessage() {
     return Text(
       'Beautifully Crafted for Your Online Store',
       textAlign: TextAlign.center,
@@ -71,7 +83,7 @@ class _LandingPageState extends State<LandingPage> {
       style: ElevatedButton.styleFrom(
         textStyle: Theme.of(
           context,
-        ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w300),
+        ).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w300),
       ),
       child: Text("Let's get started"),
     );
