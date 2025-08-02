@@ -11,6 +11,12 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
 
+  final _emailRegex = RegExp(
+    r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+  );
+
+  bool _obscurePassword = true;
+
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
@@ -113,6 +119,7 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget _buildForm() {
     return Form(
       key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: kPaddingLarge),
         child: Column(
@@ -134,6 +141,10 @@ class _RegisterPageState extends State<RegisterPage> {
           return 'Email is required';
         }
 
+        if (!_emailRegex.hasMatch(value)) {
+          return 'Invalid email address';
+        }
+
         return null;
       },
       decoration: InputDecoration(labelText: 'Email'),
@@ -142,6 +153,9 @@ class _RegisterPageState extends State<RegisterPage> {
 
   Widget _buildPasswordField() {
     return TextFormField(
+      obscureText: _obscurePassword,
+      obscuringCharacter: '●',
+      keyboardType: TextInputType.visiblePassword,
       validator: (value) {
         if (value == null || value.isEmpty) {
           return 'Password is required';
@@ -149,7 +163,17 @@ class _RegisterPageState extends State<RegisterPage> {
 
         return null;
       },
-      decoration: InputDecoration(labelText: 'Password'),
+      decoration: InputDecoration(
+        labelText: 'Password',
+        suffixIcon: GestureDetector(
+          onTap: () {
+            setState(() => _obscurePassword = !_obscurePassword);
+          },
+          child: Icon(
+            _obscurePassword ? Icons.visibility : Icons.visibility_off,
+          ),
+        ),
+      ),
     );
   }
 
