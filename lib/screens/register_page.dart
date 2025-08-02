@@ -192,7 +192,15 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _buildSignupButton() {
-    return ElevatedButton(onPressed: _onSignupPressed, child: Text('Sign Up'));
+    return ElevatedButton(
+      onPressed: _onSignupPressed,
+      child: Text('Sign Up'),
+      style: ElevatedButton.styleFrom(
+        textStyle: Theme.of(
+          context,
+        ).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w600),
+      ),
+    );
   }
 
   Widget _buildCancelButton() {

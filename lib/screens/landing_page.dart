@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_shoppe_ui_sample/screens/login_page.dart';
 import 'package:flutter_shoppe_ui_sample/screens/register_page.dart';
 import 'package:flutter_shoppe_ui_sample/theme/dimensions.dart';
 
@@ -105,6 +106,9 @@ class _LandingPageState extends State<LandingPage> {
   }
 
   void _onLoginPressed() {
-    print("Login button pressed");
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => LoginPage()),
+    );
   }
 }
