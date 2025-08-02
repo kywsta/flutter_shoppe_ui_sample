@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_shoppe_ui_sample/theme/dimensions.dart';
+import 'package:flutter_shoppe_ui_sample/widgets/phone_number_field.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -178,16 +179,7 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _buildPhoneNumberField() {
-    return TextFormField(
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'Phone number is required';
-        }
-
-        return null;
-      },
-      decoration: InputDecoration(labelText: 'Phone Number'),
-    );
+    return PhoneNumberField();
   }
 
   Widget _buildSignupButton() {
