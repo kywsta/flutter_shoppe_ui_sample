@@ -28,64 +28,72 @@ class _RegisterPageState extends State<RegisterPage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Container(
-              constraints: BoxConstraints(minHeight: halfHeight),
-              child: Stack(
-                children: [
-                  Container(
-                    constraints: BoxConstraints(minHeight: screenHeight * 0.4),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Image.asset(
-                        'assets/images/bubble_1.png',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: kPaddingXLarge,
-                    left: kPaddingLarge,
-                    right: kPaddingLarge,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _buildTitle(),
-                        const SizedBox(height: kPaddingXLarge),
-                        _buildProfileImage(),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: halfHeight),
-              child: Column(
-                children: [
-                  _buildForm(),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      top: kPaddingXLarge,
-                      left: kPaddingLarge,
-                      right: kPaddingLarge,
-                    ),
-                    child: _buildSignupButton(),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      top: kPaddingMedium,
-                      left: kPaddingLarge,
-                      right: kPaddingLarge,
-                    ),
-                    child: _buildCancelButton(),
-                  ),
-                ],
-              ),
-            ),
+            _buildTitleAndProfileImage(halfHeight, screenHeight),
+            _buildFormAndButtons(halfHeight),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildTitleAndProfileImage(double halfHeight, double screenHeight) {
+    return Container(
+      constraints: BoxConstraints(minHeight: halfHeight),
+      child: Stack(
+        children: [
+          Container(
+            constraints: BoxConstraints(minHeight: screenHeight * 0.4),
+            child: SizedBox(
+              width: double.infinity,
+              child: Image.asset(
+                'assets/images/bubble_1.png',
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: kPaddingXLarge,
+            left: kPaddingLarge,
+            right: kPaddingLarge,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _buildTitle(),
+                const SizedBox(height: kPaddingXLarge),
+                _buildProfileImage(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFormAndButtons(double halfHeight) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: halfHeight),
+      child: Column(
+        children: [
+          _buildForm(),
+          Padding(
+            padding: const EdgeInsets.only(
+              top: kPaddingXLarge,
+              left: kPaddingLarge,
+              right: kPaddingLarge,
+            ),
+            child: _buildSignupButton(),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+              top: kPaddingMedium,
+              left: kPaddingLarge,
+              right: kPaddingLarge,
+            ),
+            child: _buildCancelButton(),
+          ),
+        ],
       ),
     );
   }
