@@ -139,11 +139,11 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _buildSignupButton() {
-    return ElevatedButton(onPressed: () {}, child: Text('Signup'));
+    return ElevatedButton(onPressed: _onSignupPressed, child: Text('Sign Up'));
   }
 
   Widget _buildCancelButton() {
-    return TextButton(onPressed: () {}, child: Text('Cancel'));
+    return TextButton(onPressed: _onCancelPressed, child: Text('Cancel'));
   }
 
   void _onProfileImageTap() {

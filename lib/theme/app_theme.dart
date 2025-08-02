@@ -27,25 +27,31 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(kButtonBorderRadius),
+          borderRadius: BorderRadius.circular(kWidgetBorderRadius),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kButtonBorderRadius),
+            borderRadius: BorderRadius.circular(kWidgetBorderRadius),
           ),
           minimumSize: const Size(double.infinity, kButtonHeight),
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
+          textStyle: textTheme.titleMedium!.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kButtonBorderRadius),
+            borderRadius: BorderRadius.circular(kWidgetBorderRadius),
           ),
           minimumSize: const Size(double.infinity, kButtonHeight),
+          textStyle: textTheme.titleMedium!.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
@@ -162,29 +168,66 @@ class AppTheme {
     TextTheme baseTextTheme = base.textTheme;
 
     return baseTextTheme.copyWith(
-      displayLarge: baseTextTheme.displayLarge!.copyWith(fontFamily: "Raleway"),
+      displayLarge: baseTextTheme.displayLarge!.copyWith(
+        fontFamily: "Raleway",
+        fontSize: 57,
+      ),
       displayMedium: baseTextTheme.displayMedium!.copyWith(
         fontFamily: "Raleway",
+        fontSize: 52,
       ),
-      displaySmall: baseTextTheme.displaySmall!.copyWith(fontFamily: "Raleway"),
+      displaySmall: baseTextTheme.displaySmall!.copyWith(
+        fontFamily: "Raleway",
+        fontSize: 44,
+      ),
       headlineLarge: baseTextTheme.headlineLarge!.copyWith(
         fontFamily: "Raleway",
+        fontSize: 32,
       ),
       headlineMedium: baseTextTheme.headlineMedium!.copyWith(
         fontFamily: "Raleway",
+        fontSize: 28,
       ),
       headlineSmall: baseTextTheme.headlineSmall!.copyWith(
         fontFamily: "Raleway",
+        fontSize: 24,
       ),
-      titleLarge: baseTextTheme.titleLarge!.copyWith(fontFamily: "Raleway"),
-      titleMedium: baseTextTheme.titleMedium!.copyWith(fontFamily: "Raleway"),
-      titleSmall: baseTextTheme.titleSmall!.copyWith(fontFamily: "Raleway"),
-      bodyLarge: baseTextTheme.bodyLarge!.copyWith(fontFamily: "Nunito"),
-      bodyMedium: baseTextTheme.bodyMedium!.copyWith(fontFamily: "Nunito"),
-      bodySmall: baseTextTheme.bodySmall!.copyWith(fontFamily: "Nunito"),
-      labelLarge: baseTextTheme.labelLarge!.copyWith(fontFamily: "Nunito"),
-      labelMedium: baseTextTheme.labelMedium!.copyWith(fontFamily: "Nunito"),
-      labelSmall: baseTextTheme.labelSmall!.copyWith(fontFamily: "Nunito"),
+      titleLarge: baseTextTheme.titleLarge!.copyWith(
+        fontFamily: "Raleway",
+        fontSize: 22,
+      ),
+      titleMedium: baseTextTheme.titleMedium!.copyWith(
+        fontFamily: "Raleway",
+        fontSize: 16,
+      ),
+      titleSmall: baseTextTheme.titleSmall!.copyWith(
+        fontFamily: "Raleway",
+        fontSize: 14,
+      ),
+      bodyLarge: baseTextTheme.bodyLarge!.copyWith(
+        fontFamily: "Nunito",
+        fontSize: 16,
+      ),
+      bodyMedium: baseTextTheme.bodyMedium!.copyWith(
+        fontFamily: "Nunito",
+        fontSize: 14,
+      ),
+      bodySmall: baseTextTheme.bodySmall!.copyWith(
+        fontFamily: "Nunito",
+        fontSize: 12,
+      ),
+      labelLarge: baseTextTheme.labelLarge!.copyWith(
+        fontFamily: "Nunito",
+        fontSize: 14,
+      ),
+      labelMedium: baseTextTheme.labelMedium!.copyWith(
+        fontFamily: "Nunito",
+        fontSize: 12,
+      ),
+      labelSmall: baseTextTheme.labelSmall!.copyWith(
+        fontFamily: "Nunito",
+        fontSize: 11,
+      ),
     );
   }
 }

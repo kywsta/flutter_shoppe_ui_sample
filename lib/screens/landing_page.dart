@@ -84,7 +84,7 @@ class _LandingPageState extends State<LandingPage> {
       style: ElevatedButton.styleFrom(
         textStyle: Theme.of(
           context,
-        ).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w300),
+        ).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w600),
       ),
       child: Text("Let's get started"),
     );
@@ -93,11 +93,6 @@ class _LandingPageState extends State<LandingPage> {
   Widget _buildLoginButton() {
     return TextButton(
       onPressed: _onLoginPressed,
-      style: TextButton.styleFrom(
-        textStyle: Theme.of(
-          context,
-        ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w300),
-      ),
       child: Text("Already have an account? Login"),
     );
   }
