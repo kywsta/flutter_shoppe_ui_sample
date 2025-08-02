@@ -26,8 +26,27 @@ class AppTheme {
         backButtonIconBuilder: (BuildContext context) => Icon(Icons.arrow_back),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(
+        fillColor: colorScheme.surfaceContainer,
+        filled: true,
+        enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kWidgetBorderRadius),
+          borderSide: BorderSide(color: colorScheme.outline),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(kWidgetBorderRadius),
+          borderSide: BorderSide(color: colorScheme.surfaceContainer),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(kWidgetBorderRadius),
+          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(kWidgetBorderRadius),
+          borderSide: BorderSide(color: colorScheme.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(kWidgetBorderRadius),
+          borderSide: BorderSide(color: colorScheme.error, width: 2),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(

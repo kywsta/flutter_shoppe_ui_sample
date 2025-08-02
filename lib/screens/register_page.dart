@@ -9,6 +9,8 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
+  final _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
@@ -110,6 +112,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   Widget _buildForm() {
     return Form(
+      key: _formKey,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: kPaddingLarge),
         child: Column(
@@ -125,15 +128,40 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _buildEmailField() {
-    return TextFormField(decoration: InputDecoration(labelText: 'Email'));
+    return TextFormField(
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Email is required';
+        }
+
+        return null;
+      },
+      decoration: InputDecoration(labelText: 'Email'),
+    );
   }
 
   Widget _buildPasswordField() {
-    return TextFormField(decoration: InputDecoration(labelText: 'Password'));
+    return TextFormField(
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Password is required';
+        }
+
+        return null;
+      },
+      decoration: InputDecoration(labelText: 'Password'),
+    );
   }
 
   Widget _buildPhoneNumberField() {
     return TextFormField(
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Phone number is required';
+        }
+
+        return null;
+      },
       decoration: InputDecoration(labelText: 'Phone Number'),
     );
   }
@@ -151,7 +179,9 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   void _onSignupPressed() {
-    print('onSignupPressed');
+    if (_formKey.currentState!.validate()) {
+      print('onSignupPressed');
+    }
   }
 
   void _onCancelPressed() {
