@@ -149,6 +149,7 @@ class _RegisterPageState extends State<RegisterPage> {
         return null;
       },
       decoration: InputDecoration(labelText: 'Email'),
+      keyboardType: TextInputType.emailAddress,
     );
   }
 
