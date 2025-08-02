@@ -1,0 +1,160 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_shoppe_ui_sample/theme/dimensions.dart';
+
+class RegisterPage extends StatefulWidget {
+  const RegisterPage({super.key});
+
+  @override
+  State<RegisterPage> createState() => _RegisterPageState();
+}
+
+class _RegisterPageState extends State<RegisterPage> {
+  @override
+  Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final halfHeight = screenSize.height / 2;
+
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              constraints: BoxConstraints(minHeight: halfHeight),
+              child: Stack(
+                children: [
+                  Container(
+                    constraints: BoxConstraints(minHeight: screenHeight * 0.4),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Image.asset(
+                        'assets/images/bubble_1.png',
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: kPaddingXLarge,
+                    left: kPaddingLarge,
+                    right: kPaddingLarge,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _buildTitle(),
+                        const SizedBox(height: kPaddingXLarge),
+                        _buildProfileImage(),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: halfHeight),
+              child: Column(
+                children: [
+                  _buildForm(),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      top: kPaddingXLarge,
+                      left: kPaddingLarge,
+                      right: kPaddingLarge,
+                    ),
+                    child: _buildSignupButton(),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      top: kPaddingMedium,
+                      left: kPaddingLarge,
+                      right: kPaddingLarge,
+                    ),
+                    child: _buildCancelButton(),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTitle() {
+    return Text(
+      'Create\nAccount',
+      style: Theme.of(
+        context,
+      ).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+    );
+  }
+
+  Widget _buildProfileImage() {
+    return Material(
+      shape: CircleBorder(),
+      clipBehavior: Clip.hardEdge,
+      child: InkWell(
+        onTap: _onProfileImageTap,
+        child: SizedBox(
+          width: 120,
+          height: 120,
+          child: Image.asset(
+            'assets/images/upload_photo.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildForm() {
+    return Form(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: kPaddingLarge),
+        child: Column(
+          spacing: kPaddingSmall,
+          children: [
+            _buildEmailField(),
+            _buildPasswordField(),
+            _buildPhoneNumberField(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmailField() {
+    return TextFormField(decoration: InputDecoration(labelText: 'Email'));
+  }
+
+  Widget _buildPasswordField() {
+    return TextFormField(decoration: InputDecoration(labelText: 'Password'));
+  }
+
+  Widget _buildPhoneNumberField() {
+    return TextFormField(
+      decoration: InputDecoration(labelText: 'Phone Number'),
+    );
+  }
+
+  Widget _buildSignupButton() {
+    return ElevatedButton(onPressed: () {}, child: Text('Signup'));
+  }
+
+  Widget _buildCancelButton() {
+    return TextButton(onPressed: () {}, child: Text('Cancel'));
+  }
+
+  void _onProfileImageTap() {
+    print('onProfileImageTap');
+  }
+
+  void _onSignupPressed() {
+    print('onSignupPressed');
+  }
+
+  void _onCancelPressed() {
+    Navigator.pop(context);
+  }
+}

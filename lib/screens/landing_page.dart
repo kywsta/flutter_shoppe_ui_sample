@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_shoppe_ui_sample/screens/register_page.dart';
 import 'package:flutter_shoppe_ui_sample/theme/dimensions.dart';
 
 class LandingPage extends StatefulWidget {
@@ -102,7 +103,10 @@ class _LandingPageState extends State<LandingPage> {
   }
 
   void _onSignupPressed() {
-    print("Signup button pressed");
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => RegisterPage()),
+    );
   }
 
   void _onLoginPressed() {
