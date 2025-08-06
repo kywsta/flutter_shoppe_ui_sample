@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_shoppe_ui_sample/screens/home_page.dart';
 import 'package:flutter_shoppe_ui_sample/theme/dimensions.dart';
 import 'package:flutter_shoppe_ui_sample/widgets/phone_number_field.dart';
 
@@ -194,12 +195,12 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget _buildSignupButton() {
     return ElevatedButton(
       onPressed: _onSignupPressed,
-      child: Text('Sign Up'),
       style: ElevatedButton.styleFrom(
         textStyle: Theme.of(
           context,
         ).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w600),
       ),
+      child: Text('Sign Up'),
     );
   }
 
@@ -213,7 +214,10 @@ class _RegisterPageState extends State<RegisterPage> {
 
   void _onSignupPressed() {
     if (_formKey.currentState!.validate()) {
-      print('onSignupPressed');
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => HomePage()),
+      );
     }
   }
 

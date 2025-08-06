@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_shoppe_ui_sample/screens/home_page.dart';
 import 'package:flutter_shoppe_ui_sample/theme/dimensions.dart';
 
 class LoginPage extends StatefulWidget {
@@ -9,6 +10,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
+
   final _emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
   );
@@ -63,6 +66,7 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _buildForm() {
     return Form(
+      key: _formKey,
       child: TextFormField(
         validator: (value) {
           if (value == null || value.isEmpty) {
@@ -83,13 +87,13 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _buildLoginButton() {
     return ElevatedButton(
-      onPressed: () {},
-      child: Text("Next"),
+      onPressed: _onLoginPressed,
       style: ElevatedButton.styleFrom(
         textStyle: Theme.of(
           context,
         ).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w600),
       ),
+      child: Text("Next"),
     );
   }
 
@@ -97,7 +101,14 @@ class _LoginPageState extends State<LoginPage> {
     return TextButton(onPressed: _onCancelPressed, child: Text("Cancel"));
   }
 
-  void _onLoginPressed() {}
+  void _onLoginPressed() {
+    if (_formKey.currentState!.validate()) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => HomePage()),
+      );
+    }
+  }
 
   void _onCancelPressed() {
     Navigator.pop(context);
